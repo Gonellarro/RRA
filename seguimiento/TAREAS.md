@@ -180,7 +180,7 @@ Alcance: pasos 0 a 3 de `docs/migracion_portatil.md`: apuntar los datos del port
 Hecho cuando: en el portátil, `git pull` funciona en RRA y los datos del equipo y la decisión del SO están escritos.
 
 ## T-012 · ArduPilot SITL en el portátil y verificación
-- estado: bloqueada
+- estado: en-curso
 - importante: sí
 - urgente: sí
 - cuando:
@@ -192,7 +192,7 @@ Hecho cuando: en el portátil, `git pull` funciona en RRA y los datos del equipo
 - depende: T-011
 - origen: maquina
 
-Bloqueo: falta saber qué versión de ArduRover y qué parámetros lleva la H743 de Juanjo; los subirá a GitHub.
+Versión resuelta (2026-11-08): **Rover-4.7.2**, la de la H743-WLITE de Juanjo (Mission Planner: compilación `fb773567`). Los parámetros completos de su H743 aún no están; se cargarán cuando lleguen.
 
 Alcance: pasos 4 y 5 de `docs/migracion_portatil.md`: decidir la versión de ArduPilot (mismo commit o la estable de Rover, consultándolo con el socio), instalar las dependencias, compilar SITL y pasar la lista de verificación. Solo simulación.
 Hecho cuando: todas las casillas del paso 5 están marcadas y el resultado está en el devlog.
@@ -229,31 +229,32 @@ Hecho cuando: una sesión cerrada en el portátil aparece en el panel HQ del PC 
 Alcance: paso 9 de `docs/migracion_portatil.md`: después de confirmarlo, borrar `~/src/ardupilot` y `~/venv-ardupilot` (3,5 GB). No se tocan los paquetes de apt.
 Hecho cuando: el PC principal ya no tiene ArduPilot y el portátil sigue pasando la verificación.
 
-## T-015 · Estudiar el móvil como ordenador de compañía con visión
-- estado: pendiente
-- importante: no
+## T-015 · Estudiar el móvil (u otro hardware) como Companion definitivo
+- estado: en-curso
+- importante: sí
 - urgente: no
 - cuando:
 - vence:
 - estimacion: 3h
-- avance: 0%
-- inicio:
+- avance: 70%
+- inicio: 2026-11-08 22:54
 - fin:
 - depende: T-012
 - origen: maquina
 
 Alcance: estudio, sin implementar todavía. Idea del usuario y su socio: un móvil a bordo, con Termux y un LLM con visión pequeño, que mira con la cámara y **pide** acciones a la H743 por MAVLink (por ejemplo, HOLD si hay un obstáculo). Nunca controla directamente el motor ni la dirección: ArduRover conserva el control y los failsafes. Revisar: (1) la conexión con la H743, por WiFi con un puente ESP32 en un puerto serie libre (propuesta) o por USB OTG (difícil en Termux sin root); (2) pymavlink en Termux; (3) qué LLM con visión cabe en el móvil y cuánto tarda por imagen; (4) calor y batería; (5) qué puerto libre y qué módulo propone el socio. Primera prueba prevista: el móvil conectado por WiFi a SITL en el portátil. Es la etapa 8 del roadmap («solo si aporta una mejora demostrable»).
 Hecho cuando: hay un documento en `docs/` con la arquitectura propuesta, las opciones de conexión, la latencia medida o estimada del LLM y las preguntas para el socio, y el usuario lo ha revisado.
+Decisión (2026-11-08, acordada con Juanjo): **el Companion definitivo lo hacemos el usuario y Claude**. El móvil es el candidato porque ya lo tiene; otra opción tendría que ser claramente mejor, porque habría que comprarla. El estudio compara el móvil con alternativas y tiene en cuenta el contrato de Juanjo (`docs/companion_handoff_martin_2026-11-08/CONTRATO_INTEGRACION_COMPANION.md`).
 
 ## T-016 · Sincronizar el repo con los cambios de Juanjo
-- estado: pendiente
+- estado: en-curso
 - importante: sí
 - urgente: sí
 - cuando:
 - vence:
 - estimacion: 45min
-- avance: 0%
-- inicio:
+- avance: 90%
+- inicio: 2026-11-08 22:33
 - fin:
 - depende:
 - origen: maquina
@@ -262,9 +263,25 @@ Alcance: Juanjo subió 6 commits el 2026-11-08 (de `efcdea6` a `9a11cc8`, 172 ar
 Hecho cuando: `main` local y `origin/main` coinciden en el PC principal y en el portátil.
 
 ## T-017 · Revisar el paquete de Juanjo y replanificar
-- estado: pendiente
+- estado: en-curso
 - importante: sí
 - urgente: sí
+- cuando:
+- vence:
+- estimacion: 2h
+- avance: 50%
+- inicio: 2026-11-08 22:42
+- fin:
+- depende: T-016
+- origen: maquina
+
+Alcance: leer con el usuario `docs/INVENTARIO_HARDWARE_COMPANION.md`, `docs/companion_handoff_martin_2026-11-08/` (sobre todo `CONTRATO_INTEGRACION_COMPANION.md`, con 7 acuerdos pendientes con Martín) y `codex_handoff/ESTADO_ACTUAL.md` y `PLAN_SIGUIENTES_PASOS.md`. Novedades: H743-WLITE (no WING V3) con ArduRover 4.7.2, rover físico con AUTO probado, Companion provisional (Orange Pi Zero 2W, Ubuntu 26.04, ROS 2 Lyrical, MAVROS) conectado por TELEM2, HC-SR04, ESP32 DroneBridge y pruebas SITL de las fases 3 y 4 ya hechas por Juanjo. Replantear ESTADO.md y las tareas T-003 a T-015 (qué sobra, qué cambia y qué falta), y decidir el papel del usuario («Companion definitivo»).
+Hecho cuando: el usuario entiende el paquete, ESTADO.md y TAREAS.md reflejan la situación real y hay una lista de respuestas o preguntas para Juanjo sobre los acuerdos pendientes.
+
+## T-018 · ROS 2 Lyrical en el portátil y reproducir la grabación real del rover
+- estado: pendiente
+- importante: sí
+- urgente: no
 - cuando:
 - vence:
 - estimacion: 2h
@@ -274,5 +291,69 @@ Hecho cuando: `main` local y `origin/main` coinciden en el PC principal y en el 
 - depende: T-016
 - origen: maquina
 
-Alcance: leer con el usuario `docs/INVENTARIO_HARDWARE_COMPANION.md`, `docs/companion_handoff_martin_2026-11-08/` (sobre todo `CONTRATO_INTEGRACION_COMPANION.md`, con 7 acuerdos pendientes con Martín) y `codex_handoff/ESTADO_ACTUAL.md` y `PLAN_SIGUIENTES_PASOS.md`. Novedades: H743-WLITE (no WING V3) con ArduRover 4.7.2, rover físico con AUTO probado, Companion provisional (Orange Pi Zero 2W, Ubuntu 26.04, ROS 2 Lyrical, MAVROS) conectado por TELEM2, HC-SR04, ESP32 DroneBridge y pruebas SITL de las fases 3 y 4 ya hechas por Juanjo. Replantear ESTADO.md y las tareas T-003 a T-015 (qué sobra, qué cambia y qué falta), y decidir el papel del usuario («Companion definitivo»).
-Hecho cuando: el usuario entiende el paquete, ESTADO.md y TAREAS.md reflejan la situación real y hay una lista de respuestas o preguntas para Juanjo sobre los acuerdos pendientes.
+Alcance: instalar ROS 2 Lyrical (ros-base) y `mavros_msgs` en el portátil (Ubuntu 26.04, el mismo entorno que la Orange Pi de Juanjo), en `~/Herramientas/RRA` si procede, y reproducir la rosbag real de `docs/companion_handoff_martin_2026-11-08/` en un dominio aislado. Ver posición, estado, batería y sonar del rover real. Añadir la fase al tutorial `docs/instalacion_portatil.md`.
+Hecho cuando: `ros2 bag info` y `ros2 bag play` funcionan en el portátil y se ve al menos el tópico de estado y el del sonar.
+
+## T-019 · Prueba P1: aguante de Termux en el móvil
+- estado: pendiente
+- importante: sí
+- urgente: no
+- cuando:
+- vence:
+- estimacion: 1h (+24 h de espera)
+- avance: 0%
+- inicio:
+- fin:
+- depende: T-015
+- origen: maquina
+
+Alcance: en el Xiaomi 14T, un `.py` en Termux que escribe un registro con la hora cada minuto, con wakelock (`termux-wake-lock`) y sin optimización de batería para Termux. Dejarlo 24 h con la pantalla apagada. Ver `docs/companion_movil.md`, sección 6.
+Hecho cuando: hay un registro de 24 h sin huecos (o los huecos están explicados) y el resultado está en el devlog.
+
+## T-020 · Prueba P2: LLM con visión en el móvil (tiempo, calor y batería)
+- estado: pendiente
+- importante: sí
+- urgente: no
+- cuando:
+- vence:
+- estimacion: 2h
+- avance: 0%
+- inicio:
+- fin:
+- depende: T-015
+- origen: maquina
+
+Alcance: comprobar si sigue instalado el Qwen2.5-VL-3B del Xiaomi 14T y con qué programa (¿ollama?). Documentar el modelo, el programa y la versión. Medir el tiempo por imagen, la temperatura y la batería durante 1 h con una consulta por minuto, y repetir al sol. Mirar si se puede usar la NPU.
+Hecho cuando: los datos medidos están en `docs/companion_movil.md` y en el devlog.
+
+## T-021 · Prueba P3: el móvil habla MAVLink con SITL
+- estado: pendiente
+- importante: sí
+- urgente: no
+- cuando:
+- vence:
+- estimacion: 2h
+- avance: 0%
+- inicio:
+- fin:
+- depende: T-012, T-015
+- origen: maquina
+
+Alcance: pymavlink en Termux; conexión por WiFi a SITL 4.7.2 en el portátil; leer el estado (HEARTBEAT, modo, posición) y pedir un cambio de modo (HOLD). Solo simulación.
+Hecho cuando: el móvil lee el estado de SITL y cambia el modo, y está documentado.
+
+## T-022 · Acceso remoto a la Orange Pi por WireGuard (fases 0–2, solo lectura)
+- estado: pendiente
+- importante: sí
+- urgente: no
+- cuando:
+- vence:
+- estimacion: 3h
+- avance: 0%
+- inicio:
+- fin:
+- depende:
+- origen: maquina
+
+Alcance: conectar la Orange Pi de Juanjo al servidor WireGuard del usuario para trabajar con el rover real desde casa. Fase 0: acordar con Juanjo las reglas (es su equipo; desde casa, solo lectura; órdenes solo con él presente y con la emisora; un solo mando a la vez). Fase 1: cliente WireGuard en la Orange Pi (clave propia; AllowedIPs y cortafuegos para que solo alcance el equipo del usuario, no toda la red de casa; keepalive) y SSH desde casa. Fase 2: reenvío de MAVLink (MAVROS `gcs_url` o un repetidor) para telemetría en directo con pymavlink o Mission Planner, y **descargar el archivo completo de parámetros de la H743**. Las fases 3–4 (órdenes) quedan fuera: serán otra tarea, con procedimiento físico. No sustituye a SITL. Tener en cuenta los cortes de WiFi de la Orange Pi.
+Hecho cuando: desde casa se recibe la telemetría en directo del rover por la VPN, el `.param` completo de la H743 está en el repo y las reglas acordadas están escritas.
